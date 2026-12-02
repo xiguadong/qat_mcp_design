@@ -1,0 +1,57 @@
+{
+  "ok": true,
+  "status": "ok",
+  "type": "c4",
+  "question": "How do the 4 detail designs map to C4 Level 3 components inside AxeraQatMCP and their external boundaries?",
+  "checks": [
+    {
+      "name": "schema",
+      "ok": true
+    },
+    {
+      "name": "semantics",
+      "ok": true
+    },
+    {
+      "name": "svg-geometry-and-identity",
+      "ok": true
+    }
+  ],
+  "metrics": {
+    "textCount": 75,
+    "sourceIdentityCount": 18,
+    "nodeCount": 18
+  },
+  "provenance": {
+    "scope": "selection.nodes and selection.edges",
+    "declared": {
+      "fact": 0,
+      "view": 0,
+      "inferred": 0
+    },
+    "undeclaredNodes": 18,
+    "undeclaredEdges": 19
+  },
+  "issues": [],
+  "omissions": [],
+  "sourceIds": [
+    "c4.actor.agent",
+    "c4.actor.human_ci",
+    "c4.caller.python",
+    "doc01.flow_engine",
+    "doc01.job_manager",
+    "doc01.run_store",
+    "doc01_03.gate_engine",
+    "doc01_03.stage_registry",
+    "doc02.cli",
+    "doc02.mcp_server",
+    "doc02.service_api",
+    "doc04.kb_router",
+    "doc04.prompt_assembler",
+    "ext.axera_toolchains",
+    "ext.kb_corpus",
+    "ext.run_workspace",
+    "ext.stage_specs",
+    "ext.user_repo"
+  ]
+}

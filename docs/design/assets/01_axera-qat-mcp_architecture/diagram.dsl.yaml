@@ -1,0 +1,460 @@
+schema: "diagram-ir/v1"
+type: "opm"
+layout: "opm"
+nodes:
+  - color: "teal"
+    fontSize: 15
+    h: 84
+    id: "p1"
+    kind: "usecase"
+    label: "F1 State QAT goal, model, chip"
+    sourceId: "human-brief"
+    w: 320
+    x: 60
+    y: 176
+  - color: "teal"
+    fontSize: 15
+    h: 84
+    id: "p2"
+    kind: "usecase"
+    label: "F2 Read MCP guide; scope run"
+    sourceId: "agent-scope"
+    w: 320
+    x: 660
+    y: 288
+  - color: "teal"
+    fontSize: 15
+    h: 84
+    id: "p3"
+    kind: "usecase"
+    label: "F3 Init run workspace"
+    sourceId: "mcp-init"
+    w: 320
+    x: 1260
+    y: 400
+  - color: "blue"
+    fontSize: 13
+    h: 52
+    id: "o1"
+    kind: "block"
+    label: "run/ skeleton"
+    sourceId: "run-dir"
+    w: 160
+    x: 1620
+    y: 416
+  - color: "teal"
+    fontSize: 15
+    h: 84
+    id: "p4"
+    kind: "usecase"
+    label: "F4 Create SFLContext; load stages"
+    sourceId: "mcp-context"
+    w: 320
+    x: 1260
+    y: 512
+  - color: "blue"
+    fontSize: 13
+    h: 52
+    id: "o2"
+    kind: "block"
+    label: "SFLContext.json"
+    sourceId: "context-file"
+    w: 160
+    x: 1620
+    y: 528
+  - color: "teal"
+    fontSize: 15
+    h: 84
+    id: "p5"
+    kind: "usecase"
+    label: "F5 Assemble prompt + routes"
+    sourceId: "mcp-routing"
+    w: 320
+    x: 1260
+    y: 624
+  - color: "blue"
+    fontSize: 13
+    h: 52
+    id: "o3"
+    kind: "block"
+    label: "prompt + route\nsnapshot"
+    sourceId: "route-snapshot"
+    w: 160
+    x: 1620
+    y: 640
+  - color: "teal"
+    fontSize: 15
+    h: 84
+    id: "p6"
+    kind: "usecase"
+    label: "F6 Register gate rules"
+    sourceId: "mcp-rules"
+    w: 320
+    x: 1260
+    y: 736
+  - color: "blue"
+    fontSize: 13
+    h: 52
+    id: "o4"
+    kind: "block"
+    label: "gate rule set"
+    sourceId: "rule-set"
+    w: 160
+    x: 1620
+    y: 752
+  - color: "teal"
+    fontSize: 15
+    h: 84
+    id: "p7"
+    kind: "usecase"
+    label: "F7 Return stage plan + groups"
+    sourceId: "mcp-handoff"
+    w: 320
+    x: 1260
+    y: 848
+  - color: "teal"
+    fontSize: 15
+    h: 84
+    id: "p8"
+    kind: "usecase"
+    label: "F8 Dispatch sub-agents"
+    sourceId: "agent-dispatch"
+    w: 320
+    x: 660
+    y: 960
+  - color: "teal"
+    fontSize: 15
+    h: 84
+    id: "p9"
+    kind: "usecase"
+    label: "F9 Run groups; bind evidence"
+    sourceId: "agent-execute"
+    w: 320
+    x: 660
+    y: 1072
+  - color: "blue"
+    fontSize: 13
+    h: 52
+    id: "o5"
+    kind: "block"
+    label: "stage artifacts\n+ hashes"
+    sourceId: "stage-artifacts"
+    w: 160
+    x: 1020
+    y: 1088
+  - color: "teal"
+    fontSize: 15
+    h: 84
+    id: "p10"
+    kind: "usecase"
+    label: "F10 Request stage gate check"
+    sourceId: "agent-submit"
+    w: 320
+    x: 660
+    y: 1184
+  - color: "teal"
+    fontSize: 15
+    h: 84
+    id: "p11"
+    kind: "usecase"
+    label: "F11 Evaluate gate; write verdict"
+    sourceId: "mcp-gate"
+    w: 320
+    x: 1260
+    y: 1296
+  - color: "blue"
+    fontSize: 13
+    h: 52
+    id: "o6"
+    kind: "block"
+    label: "gates/<stage>.json"
+    sourceId: "gate-report"
+    w: 160
+    x: 1620
+    y: 1312
+  - color: "teal"
+    fontSize: 15
+    h: 84
+    id: "p12"
+    kind: "usecase"
+    label: "F12 Update context + journal"
+    sourceId: "mcp-state"
+    w: 320
+    x: 1260
+    y: 1408
+  - color: "teal"
+    fontSize: 15
+    h: 84
+    id: "p13"
+    kind: "usecase"
+    label: "F13 Advance, retry, or roll back"
+    sourceId: "agent-route"
+    w: 320
+    x: 660
+    y: 1520
+  - color: "teal"
+    fontSize: 15
+    h: 84
+    id: "p14"
+    kind: "usecase"
+    label: "F14 Approve semantic gate"
+    sourceId: "human-approve"
+    w: 320
+    x: 60
+    y: 1632
+edges:
+  - color: "amber"
+    kind: "flow"
+    label: "brief"
+    labelPosition:
+      - 500
+      - 274
+    points:
+      - - 220
+- 260
+      - - 220
+- 274
+      - - 820
+- 274
+      - - 820
+- 288
+    source: "p1"
+    target: "p2"
+  - color: "teal"
+    kind: "flow"
+    label: "init() then enter()"
+    labelPosition:
+      - 1048
+      - 386
+    points:
+      - - 820
+- 372
+      - - 820
+- 386
+      - - 1420
+- 386
+      - - 1420
+- 400
+    source: "p2"
+    target: "p3"
+  - color: "teal"
+    fromSide: "bottom"
+    kind: "flow"
+    source: "p3"
+    target: "p4"
+    toSide: "top"
+  - color: "teal"
+    fromSide: "bottom"
+    kind: "flow"
+    source: "p4"
+    target: "p5"
+    toSide: "top"
+  - color: "teal"
+    fromSide: "bottom"
+    kind: "flow"
+    source: "p5"
+    target: "p6"
+    toSide: "top"
+  - color: "teal"
+    fromSide: "bottom"
+    kind: "flow"
+    source: "p6"
+    target: "p7"
+    toSide: "top"
+  - color: "teal"
+    kind: "return"
+    label: "stage plan"
+    labelPosition:
+      - 1080
+      - 946
+    points:
+      - - 1420
+- 932
+      - - 1420
+- 946
+      - - 820
+- 946
+      - - 820
+- 960
+    source: "p7"
+    target: "p8"
+  - color: "teal"
+    fromSide: "bottom"
+    kind: "flow"
+    source: "p8"
+    target: "p9"
+    toSide: "top"
+  - color: "teal"
+    fromSide: "bottom"
+    kind: "flow"
+    source: "p9"
+    target: "p10"
+    toSide: "top"
+  - color: "teal"
+    kind: "flow"
+    label: "check()"
+    labelPosition:
+      - 1092
+      - 1282
+    points:
+      - - 820
+- 1268
+      - - 820
+- 1282
+      - - 1420
+- 1282
+      - - 1420
+- 1296
+    source: "p10"
+    target: "p11"
+  - color: "teal"
+    fromSide: "bottom"
+    kind: "flow"
+    source: "p11"
+    target: "p12"
+    toSide: "top"
+  - color: "teal"
+    kind: "return"
+    label: "verdict"
+    labelPosition:
+      - 1092
+      - 1506
+    points:
+      - - 1420
+- 1492
+      - - 1420
+- 1506
+      - - 820
+- 1506
+      - - 820
+- 1520
+    source: "p12"
+    target: "p13"
+  - color: "amber"
+    kind: "flow"
+    label: "approval"
+    labelPosition:
+      - 488
+      - 1618
+    points:
+      - - 820
+- 1604
+      - - 820
+- 1618
+      - - 220
+- 1618
+      - - 220
+- 1632
+    source: "p13"
+    target: "p14"
+  - color: "teal"
+    fromSide: "right"
+    kind: "flow"
+    source: "p3"
+    target: "o1"
+    toSide: "left"
+  - color: "teal"
+    fromSide: "right"
+    kind: "flow"
+    source: "p4"
+    target: "o2"
+    toSide: "left"
+  - color: "teal"
+    fromSide: "right"
+    kind: "flow"
+    source: "p5"
+    target: "o3"
+    toSide: "left"
+  - color: "teal"
+    fromSide: "right"
+    kind: "flow"
+    source: "p6"
+    target: "o4"
+    toSide: "left"
+  - color: "teal"
+    fromSide: "right"
+    kind: "flow"
+    source: "p9"
+    target: "o5"
+    toSide: "left"
+  - color: "teal"
+    fromSide: "right"
+    kind: "flow"
+    source: "p11"
+    target: "o6"
+    toSide: "left"
+  - color: "gray"
+    kind: "control"
+    label: "retry"
+    labelPosition:
+      - 600
+      - 1338
+    points:
+      - - 660
+- 1562
+      - - 620
+- 1562
+      - - 620
+- 1114
+      - - 660
+- 1114
+    source: "p13"
+    target: "p9"
+groups:
+  - color: "gray"
+    h: 1636
+    id: "lane-human"
+    kind: "lane"
+    label: "Human"
+    w: 560
+    x: 40
+    y: 120
+  - color: "gray"
+    h: 1636
+    id: "lane-agents"
+    kind: "lane"
+    label: "Agents"
+    w: 560
+    x: 640
+    y: 120
+  - color: "gray"
+    h: 1636
+    id: "lane-mcp"
+    kind: "lane"
+    label: "AxeraQatMCP"
+    w: 560
+    x: 1240
+    y: 120
+  - color: "gray"
+    dash: "6 4"
+    h: 76
+    id: "note-contract"
+    kind: "note"
+    label: "Interface - every Agents <-> AxeraQatMCP arrow is one JSON tool call"
+    w: 1760
+    x: 40
+    y: 1772
+matrices: []
+charts: []
+timelines: []
+qfd: null
+gantt: null
+faultTree: null
+c4Container: null
+umlClass: null
+sequenceModel: null
+n2Model: null
+dfdModel: null
+bpmnModel: null
+riskMatrix: null
+dmnModel: null
+timingModel: null
+tradespaceModel: null
+pertModel: null
+annotations:
+  - anchor: "start"
+    color: "#64748b"
+    fontSize: 12
+    text: "request {tool, run_id, args, expected_revision}  ->  response {ok, revision, stage, verdict, nextActions}; CLI is a thin shell over the same service, for humans and CI"
+    x: 56
+    y: 1832

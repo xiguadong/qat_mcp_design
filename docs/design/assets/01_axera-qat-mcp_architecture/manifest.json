@@ -1,0 +1,12 @@
+{
+  "schema": "dgraph-manifest/v1",
+  "producer": "dgraph-mcp",
+  "type": "opm",
+  "inputSha256": "051824ecb2cffe198b818296409cade84c5051b1922976cbf0f7608ecb310802",
+  "files": {
+    "view.yaml": "84e033cabce8f9ab245e0f5b5adfc2787e3e79cc23b76060163850e69168d4cd",
+    "diagram.dsl.yaml": "4ec44209f3b9e68da9caa1b764065b83a3ac0b4361d0cfc696f5f9253a423708",
+    "diagram.svg": "a8d69dd55b9badf084dea0b797b54b1078d94567b20e7acd1b5b675039b9e9df",
+    "report.json": "1f1c5f706e2a6612cdbc65a56a8c005d3e8ece2fae3f05be04050583186f7947"
+  }
+}

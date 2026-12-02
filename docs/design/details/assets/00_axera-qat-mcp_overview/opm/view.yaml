@@ -1,0 +1,484 @@
+schema: "diagram-view/v1"
+type: "opm"
+intent:
+  question: "How do SFL processes create, verify, and transform the state spaces of core data objects across a run?"
+sources:
+  - kind: "semantic"
+    example: "axera-qat-mcp-opm-lifecycle"
+selection:
+  layout: "opm"
+  nodes:
+    - id: "o_brief"
+      label: "User Brief & Baseline\n[raw | normalized]"
+      kind: "block"
+      x: 65
+      y: 148
+      w: 280
+      h: 84
+      color: "gray"
+      fontSize: 14
+      sourceId: "opm.obj.brief"
+    - id: "o_reg"
+      label: "Stage & Rule Registry"
+      kind: "block"
+      compartment: "[loaded: YAML + handlers]"
+      x: 445
+      y: 148
+      w: 295
+      h: 84
+      color: "amber"
+      fontSize: 14
+      sourceId: "opm.obj.registry"
+    - id: "o_kb"
+      label: "Local KB (Docs + Graph)\n[indexed | versioned]"
+      kind: "block"
+      x: 835
+      y: 148
+      w: 280
+      h: 84
+      color: "violet"
+      fontSize: 14
+      sourceId: "opm.obj.kb"
+    - id: "o_snap"
+      label: "Prompt & KB Snapshot\n[fresh | stale]"
+      kind: "block"
+      x: 1215
+      y: 148
+      w: 280
+      h: 84
+      color: "violet"
+      fontSize: 14
+      sourceId: "opm.obj.snapshot"
+    - id: "o_human"
+      label: "Human Approver\n[pending | confirmed | waived]"
+      kind: "block"
+      x: 1585
+      y: 148
+      w: 280
+      h: 84
+      color: "amber"
+      fontSize: 13
+      sourceId: "opm.obj.human"
+    - id: "p_init"
+      label: "Initialize Run\n(run.init)"
+      kind: "usecase"
+      x: 80
+      y: 385
+      w: 250
+      h: 92
+      color: "teal"
+      fontSize: 14
+      sourceId: "opm.proc.init"
+    - id: "p_enter"
+      label: "Enter Stage\n(stage.enter)"
+      kind: "usecase"
+      x: 468
+      y: 385
+      w: 250
+      h: 92
+      color: "teal"
+      fontSize: 14
+      sourceId: "opm.proc.enter"
+    - id: "p_exec"
+      label: "Execute & Submit\n(stage.next / submit_step)"
+      kind: "usecase"
+      x: 845
+      y: 385
+      w: 260
+      h: 92
+      color: "teal"
+      fontSize: 13
+      sourceId: "opm.proc.exec"
+    - id: "p_check"
+      label: "Evaluate / Confirm Gate\n(stage.check / confirm)"
+      kind: "usecase"
+      x: 1225
+      y: 385
+      w: 260
+      h: 92
+      color: "teal"
+      fontSize: 13
+      sourceId: "opm.proc.check"
+    - id: "p_route"
+      label: "Route or Waive\n(stage.update / waive)"
+      kind: "usecase"
+      x: 1600
+      y: 385
+      w: 250
+      h: 92
+      color: "teal"
+      fontSize: 14
+      sourceId: "opm.proc.route"
+    - id: "o_ctx"
+      label: "SFLContext (SSOT)"
+      kind: "block"
+      compartment: "init|active|blocked|done ; clean|dirty"
+      x: 55
+      y: 612
+      w: 300
+      h: 94
+      color: "blue"
+      fontSize: 14
+      sourceId: "opm.obj.sflcontext"
+    - id: "o_att"
+      label: "Stage Attempt (aNN)"
+      kind: "block"
+      compartment: "open | completed | failed | superseded"
+      x: 450
+      y: 612
+      w: 285
+      h: 94
+      color: "blue"
+      fontSize: 14
+      sourceId: "opm.obj.attempt"
+    - id: "o_evid"
+      label: "Evidence & Refs"
+      kind: "block"
+      compartment: "staged | verified | stale | missing"
+      x: 832
+      y: 612
+      w: 285
+      h: 94
+      color: "blue"
+      fontSize: 14
+      sourceId: "opm.obj.evidence"
+    - id: "o_gate"
+      label: "Gate Verdict"
+      kind: "block"
+      compartment: "pass | fail | undetermined"
+      x: 1212
+      y: 615
+      w: 285
+      h: 88
+      color: "amber"
+      fontSize: 14
+      sourceId: "opm.obj.gate"
+    - id: "o_waive"
+      label: "Waiver / Rollback"
+      kind: "block"
+      compartment: "appended (immutable)"
+      x: 1595
+      y: 615
+      w: 260
+      h: 88
+      color: "amber"
+      fontSize: 14
+      sourceId: "opm.obj.waiver"
+    - id: "p_recon"
+      label: "Reconcile & Fold\n(run.reconcile)"
+      kind: "usecase"
+      x: 80
+      y: 872
+      w: 250
+      h: 90
+      color: "teal"
+      fontSize: 14
+      sourceId: "opm.proc.reconcile"
+    - id: "o_journal"
+      label: "Journal (SSOT Log)\n[append_only]"
+      kind: "block"
+      x: 430
+      y: 874
+      w: 240
+      h: 86
+      color: "blue"
+      fontSize: 13
+      sourceId: "opm.obj.journal"
+    - id: "o_statemd"
+      label: "STATE.md (Derived)\n[folded | rebuildable]"
+      kind: "block"
+      x: 745
+      y: 874
+      w: 245
+      h: 86
+      color: "gray"
+      fontSize: 13
+      sourceId: "opm.obj.statemd"
+    - id: "p_job"
+      label: "Run / Sync Job\n(job.status / sync / cancel)"
+      kind: "usecase"
+      x: 1075
+      y: 872
+      w: 265
+      h: 90
+      color: "teal"
+      fontSize: 13
+      sourceId: "opm.proc.job"
+    - id: "o_job"
+      label: "Async Job Handle"
+      kind: "block"
+      compartment: "created|running|succeeded|failed|cancelled|unknown"
+      x: 1420
+      y: 868
+      w: 455
+      h: 96
+      color: "blue"
+      fontSize: 14
+      sourceId: "opm.obj.job"
+  edges:
+    - source: "o_brief"
+      target: "p_init"
+      kind: "flow"
+      color: "gray"
+      label: "normalizes"
+      points:
+        - [205, 232]
+        - [205, 385]
+      labelPosition: [213, 312]
+    - source: "o_reg"
+      target: "p_enter"
+      kind: "dependency"
+      color: "amber"
+      label: "governs"
+      points:
+        - [593, 232]
+        - [593, 385]
+      labelPosition: [601, 312]
+    - source: "o_kb"
+      target: "p_enter"
+      kind: "dependency"
+      color: "violet"
+      label: "advisory prefetch"
+      points:
+        - [975, 232]
+        - [975, 290]
+        - [648, 290]
+        - [648, 390]
+      labelPosition: [745, 278]
+    - source: "p_enter"
+      target: "o_snap"
+      kind: "flow"
+      color: "violet"
+      label: "creates snapshot"
+      points:
+        - [688, 398]
+        - [688, 336]
+        - [1355, 336]
+        - [1355, 232]
+      labelPosition: [1035, 326]
+    - source: "o_snap"
+      target: "p_exec"
+      kind: "dependency"
+      color: "violet"
+      label: "advisory guide"
+      points:
+        - [1280, 232]
+        - [1280, 272]
+        - [975, 272]
+        - [975, 385]
+      labelPosition: [1105, 260]
+    - source: "o_human"
+      target: "p_check"
+      kind: "dependency"
+      color: "amber"
+      label: "stage.confirm"
+      points:
+        - [1655, 232]
+        - [1655, 310]
+        - [1425, 310]
+        - [1425, 392]
+      labelPosition: [1495, 298]
+    - source: "o_human"
+      target: "p_route"
+      kind: "dependency"
+      color: "amber"
+      label: "stage.waive (CLI)"
+      points:
+        - [1725, 232]
+        - [1725, 385]
+      labelPosition: [1733, 312]
+    - source: "p_init"
+      target: "p_enter"
+      kind: "control"
+      color: "teal"
+      label: "next"
+      points:
+        - [330, 431]
+        - [468, 431]
+      labelPosition: [380, 419]
+    - source: "p_enter"
+      target: "p_exec"
+      kind: "control"
+      color: "teal"
+      label: "plan"
+      points:
+        - [718, 431]
+        - [845, 431]
+      labelPosition: [765, 419]
+    - source: "p_exec"
+      target: "p_check"
+      kind: "control"
+      color: "teal"
+      label: "groups done"
+      points:
+        - [1105, 431]
+        - [1225, 431]
+      labelPosition: [1124, 419]
+    - source: "p_check"
+      target: "p_route"
+      kind: "control"
+      color: "teal"
+      label: "verdict"
+      points:
+        - [1485, 431]
+        - [1600, 431]
+      labelPosition: [1515, 419]
+    - source: "p_init"
+      target: "o_ctx"
+      kind: "flow"
+      color: "blue"
+      label: "creates SSOT"
+      points:
+        - [205, 477]
+        - [205, 612]
+      labelPosition: [213, 548]
+    - source: "p_enter"
+      target: "o_att"
+      kind: "flow"
+      color: "blue"
+      label: "sole opener: aNN"
+      points:
+        - [593, 477]
+        - [593, 612]
+      labelPosition: [601, 548]
+    - source: "p_exec"
+      target: "o_evid"
+      kind: "flow"
+      color: "blue"
+      label: "binds sha256"
+      points:
+        - [975, 477]
+        - [975, 612]
+      labelPosition: [983, 548]
+    - source: "o_evid"
+      target: "p_check"
+      kind: "dependency"
+      color: "blue"
+      label: "input evidence"
+      points:
+        - [1117, 642]
+        - [1165, 642]
+        - [1165, 464]
+        - [1238, 464]
+      labelPosition: [1106, 548]
+    - source: "p_check"
+      target: "o_gate"
+      kind: "flow"
+      color: "amber"
+      label: "commits verdict"
+      points:
+        - [1355, 477]
+        - [1355, 615]
+      labelPosition: [1363, 548]
+    - source: "o_gate"
+      target: "p_route"
+      kind: "dependency"
+      color: "amber"
+      label: "decides route"
+      points:
+        - [1497, 642]
+        - [1545, 642]
+        - [1545, 464]
+        - [1614, 464]
+      labelPosition: [1492, 548]
+    - source: "p_route"
+      target: "o_waive"
+      kind: "flow"
+      color: "amber"
+      label: "appends"
+      points:
+        - [1725, 477]
+        - [1725, 615]
+      labelPosition: [1733, 548]
+    - source: "p_route"
+      target: "o_ctx"
+      kind: "flow"
+      color: "blue"
+      label: "updates stage / rev+1 / marks stale (next enter opens aNN)"
+      points:
+        - [1850, 431]
+        - [1890, 431]
+        - [1890, 775]
+        - [315, 775]
+        - [315, 706]
+      labelPosition: [1180, 763]
+    - source: "o_ctx"
+      target: "p_recon"
+      kind: "dependency"
+      color: "teal"
+      label: "inspects"
+      points:
+        - [170, 706]
+        - [170, 874]
+      labelPosition: [96, 795]
+    - source: "p_recon"
+      target: "o_ctx"
+      kind: "flow"
+      color: "teal"
+      label: "marks dirty/clean"
+      points:
+        - [245, 874]
+        - [245, 706]
+      labelPosition: [254, 818]
+    - source: "o_journal"
+      target: "p_recon"
+      kind: "dependency"
+      color: "blue"
+      label: "replays SSOT"
+      points:
+        - [430, 917]
+        - [330, 917]
+      labelPosition: [336, 904]
+    - source: "o_journal"
+      target: "o_statemd"
+      kind: "flow"
+      color: "gray"
+      label: "folds view"
+      points:
+        - [670, 917]
+        - [745, 917]
+      labelPosition: [674, 904]
+    - source: "p_job"
+      target: "o_evid"
+      kind: "flow"
+      color: "blue"
+      label: "syncs refs"
+      points:
+        - [1207, 872]
+        - [1207, 818]
+        - [975, 818]
+        - [975, 706]
+      labelPosition: [985, 808]
+    - source: "p_job"
+      target: "o_job"
+      kind: "flow"
+      color: "blue"
+      label: "updates handle"
+      points:
+        - [1340, 917]
+        - [1420, 917]
+      labelPosition: [1342, 904]
+  groups: []
+  matrices: []
+  charts: []
+  timelines: []
+  annotations:
+    - x: 48
+      y: 1020
+      text: "OPM legend:  Rectangles = Objects [states];  Ellipses = Processes;  Solid = creates/transforms;  Dashed amber/blue = rule/approval/verify;  Dashed violet = advisory KB/Snapshot only (never alters gate truth)."
+      fontSize: 13
+      color: "#475569"
+presentation:
+  title: "AxeraQatMCP — OPM Object-Process Lifecycle"
+  subtitle: "Object-Process dual view separating SSOT (SFLContext + Journal) from Derived View (STATE.md) and normal confirm from waiver"
+  width: 1920
+  height: 1095
+  theme: "dgraph"
+outputs:
+  directory: "docs/design/details/assets/00_axera-qat-mcp_overview/opm"
+  formats:
+    - "viewspec"
+    - "dsl"
+    - "svg"
+    - "manifest"
+    - "report"

@@ -1,0 +1,53 @@
+{
+  "ok": true,
+  "status": "ok",
+  "type": "activity",
+  "question": "How does one stage's subflow run, and where do Agents and AxeraQatMCP hand control back and forth?",
+  "checks": [
+    {
+      "name": "schema",
+      "ok": true
+    },
+    {
+      "name": "semantics",
+      "ok": true
+    },
+    {
+      "name": "svg-geometry-and-identity",
+      "ok": true
+    }
+  ],
+  "metrics": {
+    "textCount": 30,
+    "sourceIdentityCount": 14,
+    "nodeCount": 14
+  },
+  "provenance": {
+    "scope": "selection.nodes and selection.edges",
+    "declared": {
+      "fact": 0,
+      "view": 0,
+      "inferred": 0
+    },
+    "undeclaredNodes": 14,
+    "undeclaredEdges": 15
+  },
+  "issues": [],
+  "omissions": [],
+  "sourceIds": [
+    "agent.enter",
+    "agent.execute",
+    "agent.submit",
+    "check.more",
+    "check.pass",
+    "flow.end",
+    "flow.start",
+    "mcp.check",
+    "mcp.gate",
+    "mcp.kb",
+    "mcp.load",
+    "mcp.reject",
+    "mcp.run-op",
+    "mcp.task-pack"
+  ]
+}

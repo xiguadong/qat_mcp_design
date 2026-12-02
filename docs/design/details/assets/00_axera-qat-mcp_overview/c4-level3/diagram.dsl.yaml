@@ -1,0 +1,420 @@
+schema: "diagram-ir/v1"
+type: "c4"
+layout: "c4"
+nodes:
+  - id: "ext_agent"
+    label: "AI Agents"
+    kind: "actor"
+    x: 95
+    y: 195
+    w: 160
+    h: 115
+    color: "gray"
+    sourceId: "c4.actor.agent"
+  - id: "ext_human"
+    label: "Human / CI"
+    kind: "actor"
+    x: 95
+    y: 420
+    w: 160
+    h: 115
+    color: "gray"
+    sourceId: "c4.actor.human_ci"
+  - id: "ext_py"
+    label: "Python Callers\n(SDK / Scripts)"
+    kind: "block"
+    stereotype: "external caller"
+    x: 65
+    y: 645
+    w: 220
+    h: 92
+    color: "gray"
+    fontSize: 14
+    sourceId: "c4.caller.python"
+  - id: "sys_repo"
+    label: "User Target Repo"
+    kind: "block"
+    stereotype: "external workspace"
+    compartment: "Model Code & Training Scripts"
+    x: 55
+    y: 825
+    w: 240
+    h: 98
+    color: "gray"
+    fontSize: 14
+    sourceId: "ext.user_repo"
+  - id: "c_mcp"
+    label: "MCP Server\nJSON-RPC Tools"
+    kind: "block"
+    stereotype: "adapter · 02"
+    x: 395
+    y: 205
+    w: 250
+    h: 96
+    color: "blue"
+    fontSize: 14
+    sourceId: "doc02.mcp_server"
+  - id: "c_cli"
+    label: "CLI (ax_qat)\nTerminal & CI"
+    kind: "block"
+    stereotype: "adapter · 02"
+    x: 395
+    y: 430
+    w: 250
+    h: 96
+    color: "blue"
+    fontSize: 14
+    sourceId: "doc02.cli"
+  - id: "c_api"
+    label: "Python Service API\nFacade & Channel Check"
+    kind: "block"
+    stereotype: "facade · 02"
+    x: 395
+    y: 645
+    w: 250
+    h: 96
+    color: "blue"
+    fontSize: 13
+    sourceId: "doc02.service_api"
+  - id: "c_engine"
+    label: "SFL Flow Engine\n5-Step Loop & Tx Committer"
+    kind: "block"
+    stereotype: "component · 01"
+    x: 750
+    y: 355
+    w: 280
+    h: 100
+    color: "teal"
+    fontSize: 14
+    sourceId: "doc01.flow_engine"
+  - id: "c_runner"
+    label: "Built-in Step &\nJob Manager"
+    kind: "block"
+    stereotype: "component · 01"
+    x: 750
+    y: 585
+    w: 280
+    h: 96
+    color: "teal"
+    fontSize: 14
+    sourceId: "doc01.job_manager"
+  - id: "c_store"
+    label: "Run Store (SSOT)\nSFLContext + Journal + Views"
+    kind: "block"
+    stereotype: "component · 01"
+    x: 750
+    y: 825
+    w: 280
+    h: 98
+    color: "teal"
+    fontSize: 14
+    sourceId: "doc01.run_store"
+  - id: "c_reg"
+    label: "Stage & Subflow\nRegistry (Hybrid Loader)"
+    kind: "block"
+    stereotype: "component · 01 / 03"
+    x: 1145
+    y: 205
+    w: 295
+    h: 96
+    color: "amber"
+    fontSize: 14
+    sourceId: "doc01_03.stage_registry"
+  - id: "c_gate"
+    label: "Gate & Reconcile\nEngine (Runner + Rules)"
+    kind: "block"
+    stereotype: "component · 01 / 03"
+    x: 1145
+    y: 405
+    w: 295
+    h: 100
+    color: "amber"
+    fontSize: 14
+    sourceId: "doc01_03.gate_engine"
+  - id: "c_prompt"
+    label: "Prompt Assembler\nTemplate & Context Pack"
+    kind: "block"
+    stereotype: "component · 04"
+    x: 1145
+    y: 615
+    w: 295
+    h: 96
+    color: "violet"
+    fontSize: 14
+    sourceId: "doc04.prompt_assembler"
+  - id: "c_kb"
+    label: "Knowledge Router\nDocs & Graph Query"
+    kind: "block"
+    stereotype: "component · 04"
+    x: 1145
+    y: 825
+    w: 295
+    h: 98
+    color: "violet"
+    fontSize: 14
+    sourceId: "doc04.kb_router"
+  - id: "sys_specs"
+    label: "Stage Spec Files (03)"
+    kind: "block"
+    stereotype: "local config · 03"
+    compartment: "Pkg Defaults / User Overrides"
+    x: 1565
+    y: 205
+    w: 305
+    h: 96
+    color: "amber"
+    fontSize: 14
+    sourceId: "ext.stage_specs"
+  - id: "sys_tools"
+    label: "AXERA Toolchains\nQAT.axera / SPEC / Pulsar2"
+    kind: "block"
+    stereotype: "external · 03"
+    x: 1565
+    y: 405
+    w: 305
+    h: 100
+    color: "gray"
+    fontSize: 14
+    sourceId: "ext.axera_toolchains"
+  - id: "sys_kb"
+    label: "Local KB Corpus\nMarkdown + YAML Graph"
+    kind: "block"
+    stereotype: "storage · 04"
+    x: 1565
+    y: 825
+    w: 305
+    h: 98
+    color: "violet"
+    fontSize: 14
+    sourceId: "ext.kb_corpus"
+  - id: "sys_disk"
+    label: "Run Workspace (.axq/)"
+    kind: "block"
+    stereotype: "storage · 01"
+    compartment: "SFLContext / journal / aNN / gates / jobs"
+    x: 697
+    y: 1018
+    w: 386
+    h: 100
+    color: "teal"
+    fontSize: 14
+    sourceId: "ext.run_workspace"
+edges:
+  - source: "ext_agent"
+    target: "c_mcp"
+    kind: "flow"
+    color: "gray"
+    label: "MCP JSON-RPC"
+    points:
+      - [255, 253]
+      - [395, 253]
+    labelPosition: [266, 239]
+  - source: "ext_agent"
+    target: "sys_repo"
+    kind: "flow"
+    color: "gray"
+    label: "read code & run QAT"
+    points:
+      - [95, 253]
+      - [26, 253]
+      - [26, 874]
+      - [55, 874]
+    labelPosition: [34, 578]
+  - source: "ext_human"
+    target: "c_cli"
+    kind: "flow"
+    color: "gray"
+    label: "ax_qat CLI"
+    points:
+      - [255, 478]
+      - [395, 478]
+    labelPosition: [278, 464]
+  - source: "ext_py"
+    target: "c_api"
+    kind: "flow"
+    color: "gray"
+    label: "in-process call"
+    points:
+      - [285, 691]
+      - [395, 691]
+    labelPosition: [290, 677]
+  - source: "c_store"
+    target: "sys_repo"
+    kind: "dependency"
+    color: "gray"
+    label: "git HEAD & script sha256 only"
+    points:
+      - [750, 892]
+      - [295, 892]
+    labelPosition: [395, 878]
+  - source: "c_mcp"
+    target: "c_api"
+    kind: "flow"
+    color: "blue"
+    label: "calls"
+    points:
+      - [645, 253]
+      - [682, 253]
+      - [682, 678]
+      - [645, 678]
+    labelPosition: [654, 348]
+  - source: "c_cli"
+    target: "c_api"
+    kind: "flow"
+    color: "blue"
+    label: "calls"
+    points:
+      - [520, 526]
+      - [520, 645]
+    labelPosition: [528, 592]
+  - source: "c_api"
+    target: "c_engine"
+    kind: "flow"
+    color: "teal"
+    label: "dispatches"
+    points:
+      - [645, 712]
+      - [712, 712]
+      - [712, 405]
+      - [750, 405]
+    labelPosition: [666, 548]
+  - source: "c_engine"
+    target: "c_reg"
+    kind: "dependency"
+    color: "amber"
+    label: "resolve spec"
+    points:
+      - [1030, 380]
+      - [1086, 380]
+      - [1086, 253]
+      - [1145, 253]
+    labelPosition: [1036, 308]
+  - source: "c_engine"
+    target: "c_gate"
+    kind: "flow"
+    color: "amber"
+    label: "eval / reconcile"
+    points:
+      - [1030, 425]
+      - [1145, 425]
+    labelPosition: [1033, 411]
+  - source: "c_engine"
+    target: "c_prompt"
+    kind: "flow"
+    color: "violet"
+    label: "assemble pack"
+    points:
+      - [1030, 445]
+      - [1086, 445]
+      - [1086, 650]
+      - [1145, 650]
+    labelPosition: [1030, 555]
+  - source: "c_engine"
+    target: "c_runner"
+    kind: "flow"
+    color: "teal"
+    label: "run op / sync job"
+    points:
+      - [890, 455]
+      - [890, 585]
+    labelPosition: [900, 526]
+  - source: "c_engine"
+    target: "c_store"
+    kind: "flow"
+    color: "teal"
+    label: "sole atomic commit"
+    points:
+      - [750, 430]
+      - [728, 430]
+      - [728, 855]
+      - [750, 855]
+    labelPosition: [578, 835]
+  - source: "c_prompt"
+    target: "c_kb"
+    kind: "dependency"
+    color: "violet"
+    label: "advisory prefetch"
+    points:
+      - [1292, 711]
+      - [1292, 825]
+    labelPosition: [1302, 772]
+  - source: "c_engine"
+    target: "c_kb"
+    kind: "dependency"
+    color: "violet"
+    label: "kb.search"
+    points:
+      - [1030, 455]
+      - [1060, 455]
+      - [1060, 874]
+      - [1145, 874]
+    labelPosition: [1068, 800]
+  - source: "c_reg"
+    target: "sys_specs"
+    kind: "dependency"
+    color: "amber"
+    label: "loads specs"
+    points:
+      - [1440, 253]
+      - [1565, 253]
+    labelPosition: [1460, 239]
+  - source: "c_gate"
+    target: "sys_tools"
+    kind: "flow"
+    color: "gray"
+    label: "lint / check"
+    points:
+      - [1440, 455]
+      - [1565, 455]
+    labelPosition: [1462, 441]
+  - source: "c_kb"
+    target: "sys_kb"
+    kind: "dependency"
+    color: "violet"
+    label: "query & traverse"
+    points:
+      - [1440, 874]
+      - [1565, 874]
+    labelPosition: [1448, 860]
+  - source: "c_store"
+    target: "sys_disk"
+    kind: "flow"
+    color: "teal"
+    label: "atomic R/W"
+    points:
+      - [890, 923]
+      - [890, 1018]
+    labelPosition: [900, 992]
+groups:
+  - id: "grp_container"
+    label: "Container: AxeraQatMCP Service (Single Python Package / Process — No LLM Inside)"
+    kind: "boundary"
+    x: 350
+    y: 132
+    w: 1135
+    h: 842
+    color: "blue"
+    dash: "6 4"
+matrices: []
+charts: []
+timelines: []
+qfd: null
+gantt: null
+faultTree: null
+c4Container: null
+umlClass: null
+sequenceModel: null
+n2Model: null
+dfdModel: null
+bpmnModel: null
+riskMatrix: null
+dmnModel: null
+timingModel: null
+tradespaceModel: null
+pertModel: null
+annotations:
+  - x: 48
+    y: 1166
+    text: "Color coding applies to container components only:  01 = Engine/Store (teal) | 02 = API/Adapters (blue) | 01/03 = Registry & Gate (amber) | 04 = Prompt/KB (violet); external = gray. Prompt Assembler never reads User Target Repo."
+    fontSize: 12
+    color: "#475569"

@@ -1,0 +1,44 @@
+{
+  "ok": true,
+  "status": "ok",
+  "type": "activity",
+  "question": "How does an AXERA QAT model move from training to board?",
+  "checks": [
+    {
+      "name": "schema",
+      "ok": true
+    },
+    {
+      "name": "semantics",
+      "ok": true
+    },
+    {
+      "name": "svg-geometry-and-identity",
+      "ok": true
+    }
+  ],
+  "metrics": {
+    "textCount": 9,
+    "sourceIdentityCount": 5,
+    "nodeCount": 5
+  },
+  "provenance": {
+    "scope": "selection.nodes and selection.edges",
+    "declared": {
+      "fact": 0,
+      "view": 0,
+      "inferred": 0
+    },
+    "undeclaredNodes": 5,
+    "undeclaredEdges": 4
+  },
+  "issues": [],
+  "omissions": [],
+  "sourceIds": [
+    "board-eval",
+    "pulsar2-build",
+    "qat-export",
+    "qat-train",
+    "spec-verify"
+  ]
+}

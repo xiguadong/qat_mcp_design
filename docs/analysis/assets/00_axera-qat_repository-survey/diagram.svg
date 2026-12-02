@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 360" width="1400" height="360" font-family="-apple-system, PingFang SC, Hiragino Sans GB, Noto Sans SC, sans-serif" data-layout="left-to-right">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/></marker><marker id="triangle" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" orient="auto"><path d="M 1 1 L 11 6 L 1 11 Z" fill="#fff" stroke="#64748b" stroke-width="1.4"/></marker></defs>
+<rect width="1400" height="360" fill="#fff"/>
+<text x="48" y="52" font-size="28" fill="#15202b" text-anchor="start" font-weight="750">AXERA QAT delivery pipeline</text>
+<text x="48" y="80" font-size="14" fill="#64748b" text-anchor="start" font-weight="400">Shared flow across QAT.axera, QAT.Ultralytics and QAT.PaddleOCR</text>
+<line x1="48" y1="102" x2="1352" y2="102" stroke="#e2e8f0"/>
+<path d="M 270,165.0 L 320,165.0" fill="none" stroke="#2459a6" stroke-width="2" stroke-dasharray="None" marker-end="url(#arrow)"/>
+<path d="M 550,165.0 L 600,165.0" fill="none" stroke="#2459a6" stroke-width="2" stroke-dasharray="None" marker-end="url(#arrow)"/>
+<path d="M 830,165.0 L 880,165.0" fill="none" stroke="#2459a6" stroke-width="2" stroke-dasharray="None" marker-end="url(#arrow)"/>
+<path d="M 1110,165.0 L 1160,165.0" fill="none" stroke="#2459a6" stroke-width="2" stroke-dasharray="None" marker-end="url(#arrow)"/>
+<g data-node-id="n1" data-source-id="qat-train" data-kind="action"><title>PT2E QAT training</title><rect x="40" y="120" width="230" height="90" rx="18" fill="#e8f0ff" stroke="#2459a6" stroke-width="2"/><text x="155.0" y="170.0" font-size="16" fill="#173d73" text-anchor="middle" font-weight="600">PT2E QAT training</text></g>
+<g data-node-id="n2" data-source-id="qat-export" data-kind="action"><title>QuantONNX export</title><rect x="320" y="120" width="230" height="90" rx="18" fill="#e8f0ff" stroke="#2459a6" stroke-width="2"/><text x="435.0" y="170.0" font-size="16" fill="#173d73" text-anchor="middle" font-weight="600">QuantONNX export</text></g>
+<g data-node-id="n3" data-source-id="spec-verify" data-kind="action"><title>Spec verification</title><rect x="600" y="120" width="230" height="90" rx="18" fill="#e8f0ff" stroke="#2459a6" stroke-width="2"/><text x="715.0" y="170.0" font-size="16" fill="#173d73" text-anchor="middle" font-weight="600">Spec verification</text></g>
+<g data-node-id="n4" data-source-id="pulsar2-build" data-kind="action"><title>Pulsar2 build</title><rect x="880" y="120" width="230" height="90" rx="18" fill="#e8f0ff" stroke="#2459a6" stroke-width="2"/><text x="995.0" y="170.0" font-size="16" fill="#173d73" text-anchor="middle" font-weight="600">Pulsar2 build</text></g>
+<g data-node-id="n5" data-source-id="board-eval" data-kind="action"><title>Board evaluation</title><rect x="1160" y="120" width="230" height="90" rx="18" fill="#e8f0ff" stroke="#2459a6" stroke-width="2"/><text x="1275.0" y="170.0" font-size="16" fill="#173d73" text-anchor="middle" font-weight="600">Board evaluation</text></g>
+
+
+
+
+<text x="48" y="330" font-size="13" fill="#64748b" text-anchor="start" font-weight="400">How does an AXERA QAT model move from training to board?</text>
+<text x="1352" y="330" font-size="12" fill="#94a3b8" text-anchor="end" font-weight="400">dgraph · semantic projection</text>
+</svg>

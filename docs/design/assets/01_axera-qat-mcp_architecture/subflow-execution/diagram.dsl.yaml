@@ -1,0 +1,344 @@
+schema: "diagram-ir/v1"
+type: "activity"
+layout: "top-to-bottom"
+nodes:
+  - color: "gray"
+    h: 28
+    id: "start"
+    kind: "initial"
+    label: "start"
+    sourceId: "flow.start"
+    w: 28
+    x: 346
+    y: 150
+  - color: "blue"
+    fontSize: 15
+    h: 64
+    id: "a1"
+    kind: "action"
+    label: "enter stage (stage.enter)"
+    sourceId: "agent.enter"
+    w: 300
+    x: 210
+    y: 190
+  - color: "teal"
+    fontSize: 15
+    h: 64
+    id: "m1"
+    kind: "action"
+    label: "load stage, prompt, rules, KB"
+    sourceId: "mcp.load"
+    w: 300
+    x: 990
+    y: 300
+  - color: "teal"
+    fontSize: 15
+    h: 64
+    id: "m2"
+    kind: "action"
+    label: "run built-in steps (op / job)"
+    sourceId: "mcp.run-op"
+    w: 300
+    x: 990
+    y: 410
+  - color: "teal"
+    fontSize: 15
+    h: 64
+    id: "m3"
+    kind: "action"
+    label: "assemble task group + acceptance"
+    sourceId: "mcp.task-pack"
+    w: 300
+    x: 990
+    y: 520
+  - color: "teal"
+    fontSize: 15
+    h: 64
+    id: "m4"
+    kind: "action"
+    label: "lookup KB for matching docs"
+    sourceId: "mcp.kb"
+    w: 300
+    x: 990
+    y: 630
+  - color: "blue"
+    fontSize: 15
+    h: 64
+    id: "a2"
+    kind: "action"
+    label: "execute task group (1..N steps)"
+    sourceId: "agent.execute"
+    w: 300
+    x: 210
+    y: 740
+  - color: "blue"
+    fontSize: 15
+    h: 64
+    id: "a3"
+    kind: "action"
+    label: "submit artifacts + hashes"
+    sourceId: "agent.submit"
+    w: 300
+    x: 210
+    y: 850
+  - color: "teal"
+    fontSize: 15
+    h: 64
+    id: "m5"
+    kind: "action"
+    label: "validate against check rules"
+    sourceId: "mcp.check"
+    w: 300
+    x: 990
+    y: 960
+  - color: "amber"
+    fontSize: 15
+    h: 96
+    id: "d1"
+    kind: "decision"
+    label: "pass?"
+    sourceId: "check.pass"
+    w: 200
+    x: 1040
+    y: 1070
+  - color: "teal"
+    fontSize: 15
+    h: 64
+    id: "m6"
+    kind: "action"
+    label: "return typed error"
+    sourceId: "mcp.reject"
+    w: 300
+    x: 990
+    y: 1210
+  - color: "amber"
+    fontSize: 15
+    h: 96
+    id: "d2"
+    kind: "decision"
+    label: "groups left?"
+    sourceId: "check.more"
+    w: 200
+    x: 1040
+    y: 1320
+  - color: "teal"
+    fontSize: 15
+    h: 64
+    id: "m7"
+    kind: "action"
+    label: "stage gate (syntax + semantics)"
+    sourceId: "mcp.gate"
+    w: 300
+    x: 990
+    y: 1460
+  - color: "gray"
+    h: 28
+    id: "end"
+    kind: "final"
+    label: "done"
+    sourceId: "flow.end"
+    w: 28
+    x: 1126
+    y: 1570
+edges:
+  - fromSide: "bottom"
+    kind: "flow"
+    source: "start"
+    target: "a1"
+    toSide: "top"
+  - color: "blue"
+    kind: "flow"
+    label: "stage.enter"
+    labelPosition:
+      - 760
+      - 277
+    points:
+      - - 360
+- 254
+      - - 360
+- 277
+      - - 1140
+- 277
+      - - 1140
+- 300
+    source: "a1"
+    target: "m1"
+  - color: "teal"
+    fromSide: "bottom"
+    kind: "flow"
+    source: "m1"
+    target: "m2"
+    toSide: "top"
+  - color: "teal"
+    fromSide: "bottom"
+    kind: "flow"
+    source: "m2"
+    target: "m3"
+    toSide: "top"
+  - color: "teal"
+    fromSide: "bottom"
+    kind: "flow"
+    source: "m3"
+    target: "m4"
+    toSide: "top"
+  - color: "teal"
+    kind: "flow"
+    label: "prompt + task group + docs"
+    labelPosition:
+      - 760
+      - 717
+    points:
+      - - 1140
+- 694
+      - - 1140
+- 717
+      - - 360
+- 717
+      - - 360
+- 740
+    source: "m4"
+    target: "a2"
+  - color: "blue"
+    fromSide: "bottom"
+    kind: "flow"
+    label: "may split sub-agents"
+    source: "a2"
+    target: "a3"
+    toSide: "top"
+  - color: "blue"
+    kind: "flow"
+    label: "artifacts + hashes"
+    labelPosition:
+      - 760
+      - 937
+    points:
+      - - 360
+- 914
+      - - 360
+- 937
+      - - 1140
+- 937
+      - - 1140
+- 960
+    source: "a3"
+    target: "m5"
+  - color: "teal"
+    fromSide: "bottom"
+    kind: "flow"
+    label: "syntax rules only"
+    source: "m5"
+    target: "d1"
+    toSide: "top"
+  - color: "amber"
+    fromSide: "bottom"
+    kind: "control"
+    label: "fail"
+    labelPosition:
+      - 1140
+      - 1188
+    source: "d1"
+    target: "m6"
+    toSide: "top"
+  - color: "amber"
+    kind: "control"
+    label: "typed error + hint"
+    labelPosition:
+      - 760
+      - 1242
+    points:
+      - - 990
+- 1242
+      - - 80
+- 1242
+      - - 80
+- 772
+      - - 210
+- 772
+    source: "m6"
+    target: "a2"
+  - color: "amber"
+    kind: "control"
+    label: "pass"
+    labelPosition:
+      - 1310
+      - 1090
+    points:
+      - - 1240
+- 1118
+      - - 1310
+- 1118
+      - - 1310
+- 1290
+      - - 1140
+- 1290
+      - - 1140
+- 1320
+    source: "d1"
+    target: "d2"
+  - color: "amber"
+    kind: "control"
+    label: "more groups"
+    labelPosition:
+      - 1380
+      - 900
+    points:
+      - - 1240
+- 1368
+      - - 1380
+- 1368
+      - - 1380
+- 442
+      - - 1290
+- 442
+    source: "d2"
+    target: "m2"
+  - color: "amber"
+    fromSide: "bottom"
+    kind: "control"
+    label: "no groups left"
+    labelPosition:
+      - 1140
+      - 1438
+    source: "d2"
+    target: "m7"
+    toSide: "top"
+  - fromSide: "bottom"
+    kind: "flow"
+    source: "m7"
+    target: "end"
+    toSide: "top"
+groups:
+  - color: "gray"
+    h: 1500
+    id: "lane-agents"
+    kind: "lane"
+    label: "Agents"
+    w: 520
+    x: 100
+    y: 120
+  - color: "gray"
+    h: 1500
+    id: "lane-mcp"
+    kind: "lane"
+    label: "AxeraQatMCP (knowledge base inside)"
+    w: 860
+    x: 660
+    y: 120
+matrices: []
+charts: []
+timelines: []
+qfd: null
+gantt: null
+faultTree: null
+c4Container: null
+umlClass: null
+sequenceModel: null
+n2Model: null
+dfdModel: null
+bpmnModel: null
+riskMatrix: null
+dmnModel: null
+timingModel: null
+tradespaceModel: null
+pertModel: null
+annotations: []

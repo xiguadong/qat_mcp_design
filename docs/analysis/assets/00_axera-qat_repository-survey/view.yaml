@@ -1,0 +1,86 @@
+intent:
+  question: "How does an AXERA QAT model move from training to board?"
+outputs:
+  directory: "docs/analysis/assets/00_axera-qat_repository-survey"
+  formats:
+    - "svg"
+    - "viewspec"
+    - "manifest"
+presentation:
+  height: 360
+  subtitle: "Shared flow across QAT.axera, QAT.Ultralytics and QAT.PaddleOCR"
+  title: "AXERA QAT delivery pipeline"
+  width: 1400
+  theme: "dgraph"
+schema: "diagram-view/v1"
+selection:
+  edges:
+    - fromSide: "right"
+      kind: "control"
+      source: "n1"
+      target: "n2"
+      toSide: "left"
+    - fromSide: "right"
+      kind: "control"
+      source: "n2"
+      target: "n3"
+      toSide: "left"
+    - fromSide: "right"
+      kind: "control"
+      source: "n3"
+      target: "n4"
+      toSide: "left"
+    - fromSide: "right"
+      kind: "control"
+      source: "n4"
+      target: "n5"
+      toSide: "left"
+  layout: "left-to-right"
+  nodes:
+    - h: 90
+      id: "n1"
+      kind: "action"
+      label: "PT2E QAT training"
+      sourceId: "qat-train"
+      w: 230
+      x: 40
+      y: 120
+    - h: 90
+      id: "n2"
+      kind: "action"
+      label: "QuantONNX export"
+      sourceId: "qat-export"
+      w: 230
+      x: 320
+      y: 120
+    - h: 90
+      id: "n3"
+      kind: "action"
+      label: "Spec verification"
+      sourceId: "spec-verify"
+      w: 230
+      x: 600
+      y: 120
+    - h: 90
+      id: "n4"
+      kind: "action"
+      label: "Pulsar2 build"
+      sourceId: "pulsar2-build"
+      w: 230
+      x: 880
+      y: 120
+    - h: 90
+      id: "n5"
+      kind: "action"
+      label: "Board evaluation"
+      sourceId: "board-eval"
+      w: 230
+      x: 1160
+      y: 120
+  groups: []
+  matrices: []
+  charts: []
+  timelines: []
+  annotations: []
+type: "activity"
+sources: []

@@ -1,0 +1,616 @@
+schema: "diagram-view/v1"
+type: "interaction-overview"
+intent:
+  question: "How do Agent-side QAT execution in the target repo and MCP-side control, validation, and atomic commits collaborate?"
+sources:
+  - kind: "semantic"
+    example: "axera-qat-mcp-runtime-sequence"
+selection:
+  layout: "sequence"
+  nodes:
+    - id: "p_env"
+      label: "Target Repo &\nLocal Env (.axq/aNN)"
+      kind: "block"
+      x: 51
+      y: 128
+      w: 198
+      h: 62
+      color: "gray"
+      fontSize: 13
+      sourceId: "seq.participant.p_env"
+    - id: "p_env_end"
+      label: "Target Repo / Env"
+      kind: "block"
+      x: 51
+      y: 1780
+      w: 198
+      h: 42
+      color: "gray"
+      fontSize: 12
+      sourceId: "seq.participant.p_env.end"
+    - id: "p_agent"
+      label: "AI Agent / CLI\n(Primary Executor)"
+      kind: "block"
+      x: 326
+      y: 128
+      w: 198
+      h: 62
+      color: "blue"
+      fontSize: 13
+      sourceId: "seq.participant.p_agent"
+    - id: "p_agent_end"
+      label: "Agent / CLI"
+      kind: "block"
+      x: 326
+      y: 1780
+      w: 198
+      h: 42
+      color: "blue"
+      fontSize: 12
+      sourceId: "seq.participant.p_agent.end"
+    - id: "p_api"
+      label: "Interface &\nService API (02)"
+      kind: "block"
+      x: 596
+      y: 128
+      w: 198
+      h: 62
+      color: "blue"
+      fontSize: 13
+      sourceId: "seq.participant.p_api"
+    - id: "p_api_end"
+      label: "Service API (02)"
+      kind: "block"
+      x: 596
+      y: 1780
+      w: 198
+      h: 42
+      color: "blue"
+      fontSize: 12
+      sourceId: "seq.participant.p_api.end"
+    - id: "p_engine"
+      label: "SFL Flow\nEngine (01)"
+      kind: "block"
+      x: 866
+      y: 128
+      w: 198
+      h: 62
+      color: "teal"
+      fontSize: 13
+      sourceId: "seq.participant.p_engine"
+    - id: "p_engine_end"
+      label: "Flow Engine (01)"
+      kind: "block"
+      x: 866
+      y: 1780
+      w: 198
+      h: 42
+      color: "teal"
+      fontSize: 12
+      sourceId: "seq.participant.p_engine.end"
+    - id: "p_reg"
+      label: "Stage Registry\n(01 / 03)"
+      kind: "block"
+      x: 1131
+      y: 128
+      w: 198
+      h: 62
+      color: "amber"
+      fontSize: 13
+      sourceId: "seq.participant.p_reg"
+    - id: "p_reg_end"
+      label: "Registry (01/03)"
+      kind: "block"
+      x: 1131
+      y: 1780
+      w: 198
+      h: 42
+      color: "amber"
+      fontSize: 12
+      sourceId: "seq.participant.p_reg.end"
+    - id: "p_kb"
+      label: "Prompt & KB\nRouter (04)"
+      kind: "block"
+      x: 1391
+      y: 128
+      w: 198
+      h: 62
+      color: "violet"
+      fontSize: 13
+      sourceId: "seq.participant.p_kb"
+    - id: "p_kb_end"
+      label: "Prompt/KB (04)"
+      kind: "block"
+      x: 1391
+      y: 1780
+      w: 198
+      h: 42
+      color: "violet"
+      fontSize: 12
+      sourceId: "seq.participant.p_kb.end"
+    - id: "p_gate"
+      label: "Gate Engine\n(01 / 03)"
+      kind: "block"
+      x: 1646
+      y: 128
+      w: 198
+      h: 62
+      color: "amber"
+      fontSize: 13
+      sourceId: "seq.participant.p_gate"
+    - id: "p_gate_end"
+      label: "Gate (01/03)"
+      kind: "block"
+      x: 1646
+      y: 1780
+      w: 198
+      h: 42
+      color: "amber"
+      fontSize: 12
+      sourceId: "seq.participant.p_gate.end"
+    - id: "p_store"
+      label: "Run Store &\nJobs (01)"
+      kind: "block"
+      x: 1891
+      y: 128
+      w: 198
+      h: 62
+      color: "teal"
+      fontSize: 13
+      sourceId: "seq.participant.p_store"
+    - id: "p_store_end"
+      label: "Store & Jobs (01)"
+      kind: "block"
+      x: 1891
+      y: 1780
+      w: 198
+      h: 42
+      color: "teal"
+      fontSize: 12
+      sourceId: "seq.participant.p_store.end"
+  edges:
+    - source: "p_env"
+      target: "p_env_end"
+      kind: "connection"
+      color: "gray"
+      points:
+        - [150, 190]
+        - [150, 1780]
+    - source: "p_agent"
+      target: "p_agent_end"
+      kind: "connection"
+      color: "gray"
+      points:
+        - [425, 190]
+        - [425, 1780]
+    - source: "p_api"
+      target: "p_api_end"
+      kind: "connection"
+      color: "gray"
+      points:
+        - [695, 190]
+        - [695, 1780]
+    - source: "p_engine"
+      target: "p_engine_end"
+      kind: "connection"
+      color: "gray"
+      points:
+        - [965, 190]
+        - [965, 1780]
+    - source: "p_reg"
+      target: "p_reg_end"
+      kind: "connection"
+      color: "gray"
+      points:
+        - [1230, 190]
+        - [1230, 1780]
+    - source: "p_kb"
+      target: "p_kb_end"
+      kind: "connection"
+      color: "gray"
+      points:
+        - [1490, 190]
+        - [1490, 1780]
+    - source: "p_gate"
+      target: "p_gate_end"
+      kind: "connection"
+      color: "gray"
+      points:
+        - [1745, 190]
+        - [1745, 1780]
+    - source: "p_store"
+      target: "p_store_end"
+      kind: "connection"
+      color: "gray"
+      points:
+        - [1990, 190]
+        - [1990, 1780]
+    - source: "p_agent"
+      target: "p_api"
+      kind: "message"
+      color: "blue"
+      label: "1 stage.enter(stage_id, expected_rev)"
+      fontSize: 12
+      points:
+        - [425, 274]
+        - [695, 274]
+      labelPosition: [419.4, 266]
+    - source: "p_api"
+      target: "p_engine"
+      kind: "message"
+      color: "teal"
+      label: "2 enter_stage(req)"
+      fontSize: 12
+      points:
+        - [695, 308]
+        - [965, 308]
+      labelPosition: [761.6, 300]
+    - source: "p_engine"
+      target: "p_reg"
+      kind: "message"
+      color: "amber"
+      label: "3 load StageSpec + rules"
+      fontSize: 12
+      points:
+        - [965, 342]
+        - [1230, 342]
+      labelPosition: [1006.3, 334]
+    - source: "p_engine"
+      target: "p_kb"
+      kind: "message"
+      color: "violet"
+      label: "4 assemble prompt + KB snapshot"
+      fontSize: 12
+      points:
+        - [965, 376]
+        - [1490, 376]
+      labelPosition: [1109.7, 368]
+    - source: "p_engine"
+      target: "p_store"
+      kind: "message"
+      color: "teal"
+      label: "5 run leading op (if any) & atomic commit aNN + SSOT (rev+1)"
+      fontSize: 12
+      points:
+        - [965, 410]
+        - [1990, 410]
+      labelPosition: [1249.5, 402]
+    - source: "p_api"
+      target: "p_agent"
+      kind: "return"
+      color: "blue"
+      label: "6 ServiceResponse(plan, rev+1, next: stage.next)"
+      fontSize: 12
+      points:
+        - [695, 442]
+        - [425, 442]
+      labelPosition: [377.6, 434]
+    - source: "p_agent"
+      target: "p_api"
+      kind: "message"
+      color: "blue"
+      label: "7 stage.next(stage_id) [strict read-only]"
+      fontSize: 12
+      points:
+        - [425, 534]
+        - [695, 534]
+      labelPosition: [404.2, 526]
+    - source: "p_engine"
+      target: "p_kb"
+      kind: "message"
+      color: "violet"
+      label: "8 read frozen TaskPack + advisory KB refs"
+      fontSize: 12
+      points:
+        - [965, 568]
+        - [1490, 568]
+      labelPosition: [1071.7, 560]
+    - source: "p_api"
+      target: "p_agent"
+      kind: "return"
+      color: "blue"
+      label: "9 ServiceResponse(TaskPack: prompt, criteria, KB docs)"
+      fontSize: 12
+      points:
+        - [695, 602]
+        - [425, 602]
+      labelPosition: [354.8, 594]
+    - source: "p_agent"
+      target: "p_env"
+      kind: "message"
+      color: "amber"
+      label: "10a read target model code & dispatch sub-agents"
+      fontSize: 12
+      points:
+        - [425, 686]
+        - [150, 686]
+      labelPosition: [105.1, 678]
+    - source: "p_agent"
+      target: "p_env"
+      kind: "message"
+      color: "amber"
+      label: "10b edit quant config / run PTQ, QAT, ONNX export"
+      fontSize: 12
+      points:
+        - [425, 728]
+        - [150, 728]
+      labelPosition: [101.3, 720]
+    - source: "p_env"
+      target: "p_agent"
+      kind: "return"
+      color: "amber"
+      label: "10c write artifacts to .axq/.../aNN/ + sha256"
+      fontSize: 12
+      points:
+        - [150, 772]
+        - [425, 772]
+      labelPosition: [116.5, 764]
+    - source: "p_agent"
+      target: "p_api"
+      kind: "message"
+      color: "blue"
+      label: "11 stage.submit_step(step, artifacts, sha256, rev, idem)"
+      fontSize: 12
+      points:
+        - [425, 836]
+        - [695, 836]
+      labelPosition: [347.2, 828]
+    - source: "p_engine"
+      target: "p_gate"
+      kind: "message"
+      color: "amber"
+      label: "12 run single-step syntax rules"
+      fontSize: 12
+      points:
+        - [965, 872]
+        - [1745, 872]
+      labelPosition: [1237.2, 864]
+    - source: "p_api"
+      target: "p_agent"
+      kind: "return"
+      color: "red"
+      label: "13a [fail] ServiceResponse(ErrorDetail: rule_id + kb_refs)"
+      fontSize: 12
+      points:
+        - [695, 908]
+        - [425, 908]
+      labelPosition: [339.6, 900]
+    - source: "p_agent"
+      target: "p_env"
+      kind: "message"
+      color: "red"
+      label: "13b [fail] diagnose via kb_refs, fix artifact & resubmit"
+      fontSize: 12
+      points:
+        - [425, 996]
+        - [150, 996]
+      labelPosition: [74.7, 988]
+    - source: "p_engine"
+      target: "p_store"
+      kind: "message"
+      color: "teal"
+      label: "14 [pass] commit step + evidence & run next op / launch job"
+      fontSize: 12
+      points:
+        - [965, 1054]
+        - [1990, 1054]
+      labelPosition: [1253.3, 1046]
+    - source: "p_api"
+      target: "p_agent"
+      kind: "return"
+      color: "blue"
+      label: "15 ServiceResponse(rev+1, next: job.status | next | check)"
+      fontSize: 12
+      points:
+        - [695, 1092]
+        - [425, 1092]
+      labelPosition: [339.6, 1084]
+    - source: "p_agent"
+      target: "p_api"
+      kind: "message"
+      color: "gray"
+      label: "16 [opt] job.status(handle) [read-only, cross-session]"
+      fontSize: 12
+      points:
+        - [425, 1134]
+        - [695, 1134]
+      labelPosition: [354.8, 1126]
+    - source: "p_agent"
+      target: "p_api"
+      kind: "message"
+      color: "blue"
+      label: "17 [opt] job.sync(handle, rev) -> commit job result (rev+1)"
+      fontSize: 12
+      points:
+        - [425, 1172]
+        - [695, 1172]
+      labelPosition: [335.8, 1164]
+    - source: "p_engine"
+      target: "p_store"
+      kind: "message"
+      color: "teal"
+      label: "18 [opt] atomic commit job terminal + evidence refs (rev+1)"
+      fontSize: 12
+      points:
+        - [965, 1206]
+        - [1990, 1206]
+      labelPosition: [1253.3, 1198]
+    - source: "p_agent"
+      target: "p_api"
+      kind: "message"
+      color: "blue"
+      label: "19 stage.check(stage_id, evidence_refs, rev)"
+      fontSize: 12
+      points:
+        - [425, 1312]
+        - [695, 1312]
+      labelPosition: [392.8, 1304]
+    - source: "p_engine"
+      target: "p_gate"
+      kind: "message"
+      color: "amber"
+      label: "20 eval syntactic + semantic gate rules"
+      fontSize: 12
+      points:
+        - [965, 1350]
+        - [1745, 1350]
+      labelPosition: [1206.8, 1342]
+    - source: "p_gate"
+      target: "p_engine"
+      kind: "return"
+      color: "amber"
+      label: "21 GateVerdict(pass | fail | undetermined)"
+      fontSize: 12
+      points:
+        - [1745, 1388]
+        - [965, 1388]
+      labelPosition: [1195.4, 1380]
+    - source: "p_engine"
+      target: "p_store"
+      kind: "message"
+      color: "teal"
+      label: "22 atomic commit verdict + SSOT + journal (rev+1)"
+      fontSize: 12
+      points:
+        - [965, 1428]
+        - [1990, 1428]
+      labelPosition: [1291.3, 1420]
+    - source: "p_api"
+      target: "p_agent"
+      kind: "return"
+      color: "amber"
+      label: "23 ServiceResponse(verdict, rev+1, next_actions)"
+      fontSize: 12
+      points:
+        - [695, 1468]
+        - [425, 1468]
+      labelPosition: [377.6, 1460]
+    - source: "p_agent"
+      target: "p_env"
+      kind: "message"
+      color: "amber"
+      label: "24a [opt: undetermined] gather missing evidence in env"
+      fontSize: 12
+      points:
+        - [425, 1516]
+        - [150, 1516]
+      labelPosition: [82.3, 1508]
+    - source: "p_agent"
+      target: "p_api"
+      kind: "message"
+      color: "amber"
+      label: "24b [opt: human] stage.confirm(signer, evidence, rev)"
+      fontSize: 12
+      points:
+        - [425, 1560]
+        - [695, 1560]
+      labelPosition: [358.6, 1552]
+    - source: "p_engine"
+      target: "p_store"
+      kind: "message"
+      color: "teal"
+      label: "25 [opt] commit confirmation & re-eval verdict (rev+1)"
+      fontSize: 12
+      points:
+        - [965, 1602]
+        - [1990, 1602]
+      labelPosition: [1272.3, 1594]
+    - source: "p_agent"
+      target: "p_api"
+      kind: "message"
+      color: "blue"
+      label: "26 stage.update(advance|retry|rollback, strict?) / CLI stage.waive"
+      fontSize: 12
+      points:
+        - [425, 1648]
+        - [695, 1648]
+      labelPosition: [309.2, 1640]
+    - source: "p_engine"
+      target: "p_store"
+      kind: "message"
+      color: "teal"
+      label: "27 validate strict/waiver; commit SSOT + journal + STATE.md"
+      fontSize: 12
+      points:
+        - [965, 1692]
+        - [1990, 1692]
+      labelPosition: [1253.3, 1684]
+    - source: "p_api"
+      target: "p_agent"
+      kind: "return"
+      color: "blue"
+      label: "28 ServiceResponse(run_state, stage_state, rev+1, next)"
+      fontSize: 12
+      points:
+        - [695, 1736]
+        - [425, 1736]
+      labelPosition: [351.0, 1728]
+  groups:
+    - id: "frag_enter"
+      label: "[phase] stage.enter — MCP initializes stage plan, snapshot & optional leading built-in op"
+      kind: "boundary"
+      x: 40
+      y: 212
+      w: 2060
+      h: 245
+      color: "blue"
+      dash: "6 4"
+    - id: "frag_loop"
+      label: "[loop] stage execution — Agent executes heavy QAT engineering in Target Repo / Env; MCP validates & tracks state/jobs"
+      kind: "boundary"
+      x: 40
+      y: 475
+      w: 2060
+      h: 745
+      color: "violet"
+      dash: "6 4"
+    - id: "frag_agent_work"
+      label: "Agent-Side Core Work (Sub-Agents / Target Code / QAT Scripts)"
+      kind: "boundary"
+      x: 58
+      y: 622
+      w: 495
+      h: 182
+      color: "amber"
+      dash: "4 3"
+    - id: "frag_agent_fix"
+      label: "Agent-Side Retry Fix (using ErrorDetail + kb_refs)"
+      kind: "boundary"
+      x: 58
+      y: 930
+      w: 495
+      h: 92
+      color: "red"
+      dash: "4 3"
+    - id: "frag_gate"
+      label: "[alt] stage.check (atomic commit) -> pass: advance | undetermined: Agent gathers evidence or Human stage.confirm | fail: retry/rollback or CLI stage.waive"
+      kind: "boundary"
+      x: 40
+      y: 1240
+      w: 2060
+      h: 518
+      color: "amber"
+      dash: "6 4"
+  matrices: []
+  charts: []
+  timelines: []
+  annotations:
+    - x: 48
+      y: 1858
+      text: "Division of labor:  Agent performs heavy QAT work (10a–10c, 13b, 24a) inside Target Repo & Local Env;  MCP only orchestrates plans, runs deterministic checks, and commits SSOT via Flow Engine -> Run Store."
+      fontSize: 13
+      color: "#475569"
+presentation:
+  title: "AxeraQatMCP — Cross-Component Runtime Sequence"
+  subtitle: "Left: Agent-driven code analysis, training & export in Target Repo/Env  |  Right: MCP Service API (02) -> Flow Engine (01) -> Registry/KB/Gate/Store"
+  width: 2140
+  height: 1915
+  theme: "dgraph"
+outputs:
+  directory: "docs/design/details/assets/00_axera-qat-mcp_overview/sequence"
+  formats:
+    - "viewspec"
+    - "dsl"
+    - "svg"
+    - "manifest"
+    - "report"

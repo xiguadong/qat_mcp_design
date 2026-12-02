@@ -1,0 +1,84 @@
+schema: "diagram-ir/v1"
+type: "activity"
+layout: "left-to-right"
+nodes:
+  - h: 90
+    id: "n1"
+    kind: "action"
+    label: "PT2E QAT training"
+    sourceId: "qat-train"
+    w: 230
+    x: 40
+    y: 120
+  - h: 90
+    id: "n2"
+    kind: "action"
+    label: "QuantONNX export"
+    sourceId: "qat-export"
+    w: 230
+    x: 320
+    y: 120
+  - h: 90
+    id: "n3"
+    kind: "action"
+    label: "Spec verification"
+    sourceId: "spec-verify"
+    w: 230
+    x: 600
+    y: 120
+  - h: 90
+    id: "n4"
+    kind: "action"
+    label: "Pulsar2 build"
+    sourceId: "pulsar2-build"
+    w: 230
+    x: 880
+    y: 120
+  - h: 90
+    id: "n5"
+    kind: "action"
+    label: "Board evaluation"
+    sourceId: "board-eval"
+    w: 230
+    x: 1160
+    y: 120
+edges:
+  - fromSide: "right"
+    kind: "control"
+    source: "n1"
+    target: "n2"
+    toSide: "left"
+  - fromSide: "right"
+    kind: "control"
+    source: "n2"
+    target: "n3"
+    toSide: "left"
+  - fromSide: "right"
+    kind: "control"
+    source: "n3"
+    target: "n4"
+    toSide: "left"
+  - fromSide: "right"
+    kind: "control"
+    source: "n4"
+    target: "n5"
+    toSide: "left"
+groups: []
+matrices: []
+charts: []
+timelines: []
+qfd: null
+gantt: null
+faultTree: null
+c4Container: null
+umlClass: null
+sequenceModel: null
+n2Model: null
+dfdModel: null
+bpmnModel: null
+riskMatrix: null
+dmnModel: null
+timingModel: null
+tradespaceModel: null
+pertModel: null
+annotations: []

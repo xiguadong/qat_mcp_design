@@ -1,0 +1,59 @@
+{
+  "ok": true,
+  "status": "ok",
+  "type": "opm",
+  "question": "How do SFL processes create, verify, and transform the state spaces of core data objects across a run?",
+  "checks": [
+    {
+      "name": "schema",
+      "ok": true
+    },
+    {
+      "name": "semantics",
+      "ok": true
+    },
+    {
+      "name": "svg-geometry-and-identity",
+      "ok": true
+    }
+  ],
+  "metrics": {
+    "textCount": 70,
+    "sourceIdentityCount": 20,
+    "nodeCount": 20
+  },
+  "provenance": {
+    "scope": "selection.nodes and selection.edges",
+    "declared": {
+      "fact": 0,
+      "view": 0,
+      "inferred": 0
+    },
+    "undeclaredNodes": 20,
+    "undeclaredEdges": 25
+  },
+  "issues": [],
+  "omissions": [],
+  "sourceIds": [
+    "opm.obj.attempt",
+    "opm.obj.brief",
+    "opm.obj.evidence",
+    "opm.obj.gate",
+    "opm.obj.human",
+    "opm.obj.job",
+    "opm.obj.journal",
+    "opm.obj.kb",
+    "opm.obj.registry",
+    "opm.obj.sflcontext",
+    "opm.obj.snapshot",
+    "opm.obj.statemd",
+    "opm.obj.waiver",
+    "opm.proc.check",
+    "opm.proc.enter",
+    "opm.proc.exec",
+    "opm.proc.init",
+    "opm.proc.job",
+    "opm.proc.reconcile",
+    "opm.proc.route"
+  ]
+}

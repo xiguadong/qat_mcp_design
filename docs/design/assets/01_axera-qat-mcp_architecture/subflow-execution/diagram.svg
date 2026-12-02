@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1640 1700" width="1640" height="1700" font-family="-apple-system, PingFang SC, Hiragino Sans GB, Noto Sans SC, sans-serif" data-layout="top-to-bottom">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/></marker><marker id="triangle" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" orient="auto"><path d="M 1 1 L 11 6 L 1 11 Z" fill="#fff" stroke="#64748b" stroke-width="1.4"/></marker></defs>
+<rect width="1640" height="1700" fill="#fff"/>
+<text x="48" y="52" font-size="28" fill="#15202b" text-anchor="start" font-weight="750">Subflow execution inside one stage</text>
+<text x="48" y="80" font-size="14" fill="#64748b" text-anchor="start" font-weight="400">Blue = Agents, teal = AxeraQatMCP (knowledge base inside), amber = checkpoint; two loops: retry after a failed check, and next task group until the stage runs out</text>
+<line x1="48" y1="102" x2="1592" y2="102" stroke="#e2e8f0"/>
+<g data-group-id="lane-agents"><rect x="100" y="120" width="520" height="1500" rx="16" fill="#f8fafc" fill-opacity="0.35" stroke="#64748b" stroke-width="1.8"/><text x="116" y="148" font-size="15" fill="#64748b" text-anchor="start" font-weight="700">Agents</text></g>
+<g data-group-id="lane-mcp"><rect x="660" y="120" width="860" height="1500" rx="16" fill="#f8fafc" fill-opacity="0.35" stroke="#64748b" stroke-width="1.8"/><text x="676" y="148" font-size="15" fill="#64748b" text-anchor="start" font-weight="700">AxeraQatMCP (knowledge base inside)</text></g>
+<path d="M 360.0,178 L 360.0,190" fill="none" stroke="#2459a6" stroke-width="2" stroke-dasharray="None" marker-end="url(#arrow)"/>
+<path d="M 360,254 L 360,277 L 1140,277 L 1140,300" fill="none" stroke="#2459a6" stroke-width="2" stroke-dasharray="None" marker-end="url(#arrow)"/>
+<path d="M 1140.0,364 L 1140.0,410" fill="none" stroke="#0f766e" stroke-width="2" stroke-dasharray="None" marker-end="url(#arrow)"/>
+<path d="M 1140.0,474 L 1140.0,520" fill="none" stroke="#0f766e" stroke-width="2" stroke-dasharray="None" marker-end="url(#arrow)"/>
+<path d="M 1140.0,584 L 1140.0,630" fill="none" stroke="#0f766e" stroke-width="2" stroke-dasharray="None" marker-end="url(#arrow)"/>
+<path d="M 1140,694 L 1140,717 L 360,717 L 360,740" fill="none" stroke="#0f766e" stroke-width="2" stroke-dasharray="None" marker-end="url(#arrow)"/>
+<path d="M 360.0,804 L 360.0,850" fill="none" stroke="#2459a6" stroke-width="2" stroke-dasharray="None" marker-end="url(#arrow)"/>
+<path d="M 360,914 L 360,937 L 1140,937 L 1140,960" fill="none" stroke="#2459a6" stroke-width="2" stroke-dasharray="None" marker-end="url(#arrow)"/>
+<path d="M 1140.0,1024 L 1140.0,1070" fill="none" stroke="#0f766e" stroke-width="2" stroke-dasharray="None" marker-end="url(#arrow)"/>
+<path d="M 1140.0,1166 L 1140.0,1210" fill="none" stroke="#a16207" stroke-width="2" stroke-dasharray="None" marker-end="url(#arrow)"/>
+<path d="M 990,1242 L 80,1242 L 80,772 L 210,772" fill="none" stroke="#a16207" stroke-width="2" stroke-dasharray="None" marker-end="url(#arrow)"/>
+<path d="M 1240,1118 L 1310,1118 L 1310,1290 L 1140,1290 L 1140,1320" fill="none" stroke="#a16207" stroke-width="2" stroke-dasharray="None" marker-end="url(#arrow)"/>
+<path d="M 1240,1368 L 1380,1368 L 1380,442 L 1290,442" fill="none" stroke="#a16207" stroke-width="2" stroke-dasharray="None" marker-end="url(#arrow)"/>
+<path d="M 1140.0,1416 L 1140.0,1460" fill="none" stroke="#a16207" stroke-width="2" stroke-dasharray="None" marker-end="url(#arrow)"/>
+<path d="M 1140.0,1524 L 1140.0,1570" fill="none" stroke="#2459a6" stroke-width="2" stroke-dasharray="None" marker-end="url(#arrow)"/>
+<g data-node-id="start" data-source-id="flow.start" data-kind="initial"><title>start</title><circle cx="360.0" cy="164.0" r="14.0" fill="#64748b"/><text x="360.0" y="202" font-size="14" fill="#334155" text-anchor="middle" font-weight="400">start</text></g>
+<g data-node-id="a1" data-source-id="agent.enter" data-kind="action"><title>enter stage (stage.enter)</title><rect x="210" y="190" width="300" height="64" rx="18" fill="#e8f0ff" stroke="#2459a6" stroke-width="2"/><text x="360.0" y="227.0" font-size="15" fill="#173d73" text-anchor="middle" font-weight="600">enter stage (stage.enter)</text></g>
+<g data-node-id="m1" data-source-id="mcp.load" data-kind="action"><title>load stage, prompt, rules, KB</title><rect x="990" y="300" width="300" height="64" rx="18" fill="#e4f3ef" stroke="#0f766e" stroke-width="2"/><text x="1140.0" y="337.0" font-size="15" fill="#334155" text-anchor="middle" font-weight="600">load stage, prompt, rules, KB</text></g>
+<g data-node-id="m2" data-source-id="mcp.run-op" data-kind="action"><title>run built-in steps (op / job)</title><rect x="990" y="410" width="300" height="64" rx="18" fill="#e4f3ef" stroke="#0f766e" stroke-width="2"/><text x="1140.0" y="447.0" font-size="15" fill="#334155" text-anchor="middle" font-weight="600">run built-in steps (op / job)</text></g>
+<g data-node-id="m3" data-source-id="mcp.task-pack" data-kind="action"><title>assemble task group + acceptance</title><rect x="990" y="520" width="300" height="64" rx="18" fill="#e4f3ef" stroke="#0f766e" stroke-width="2"/><text x="1140.0" y="557.0" font-size="15" fill="#334155" text-anchor="middle" font-weight="600">assemble task group + acceptance</text></g>
+<g data-node-id="m4" data-source-id="mcp.kb" data-kind="action"><title>lookup KB for matching docs</title><rect x="990" y="630" width="300" height="64" rx="18" fill="#e4f3ef" stroke="#0f766e" stroke-width="2"/><text x="1140.0" y="667.0" font-size="15" fill="#334155" text-anchor="middle" font-weight="600">lookup KB for matching docs</text></g>
+<g data-node-id="a2" data-source-id="agent.execute" data-kind="action"><title>execute task group (1..N steps)</title><rect x="210" y="740" width="300" height="64" rx="18" fill="#e8f0ff" stroke="#2459a6" stroke-width="2"/><text x="360.0" y="777.0" font-size="15" fill="#173d73" text-anchor="middle" font-weight="600">execute task group (1..N steps)</text></g>
+<g data-node-id="a3" data-source-id="agent.submit" data-kind="action"><title>submit artifacts + hashes</title><rect x="210" y="850" width="300" height="64" rx="18" fill="#e8f0ff" stroke="#2459a6" stroke-width="2"/><text x="360.0" y="887.0" font-size="15" fill="#173d73" text-anchor="middle" font-weight="600">submit artifacts + hashes</text></g>
+<g data-node-id="m5" data-source-id="mcp.check" data-kind="action"><title>validate against check rules</title><rect x="990" y="960" width="300" height="64" rx="18" fill="#e4f3ef" stroke="#0f766e" stroke-width="2"/><text x="1140.0" y="997.0" font-size="15" fill="#334155" text-anchor="middle" font-weight="600">validate against check rules</text></g>
+<g data-node-id="d1" data-source-id="check.pass" data-kind="decision"><title>pass?</title><polygon points="1140.0,1070 1240,1118.0 1140.0,1166 1040,1118.0" fill="#fdf4e1" stroke="#a16207" stroke-width="2"/><text x="1140.0" y="1123.0" font-size="15" fill="#334155" text-anchor="middle" font-weight="600">pass?</text></g>
+<g data-node-id="m6" data-source-id="mcp.reject" data-kind="action"><title>return typed error</title><rect x="990" y="1210" width="300" height="64" rx="18" fill="#e4f3ef" stroke="#0f766e" stroke-width="2"/><text x="1140.0" y="1247.0" font-size="15" fill="#334155" text-anchor="middle" font-weight="600">return typed error</text></g>
+<g data-node-id="d2" data-source-id="check.more" data-kind="decision"><title>groups left?</title><polygon points="1140.0,1320 1240,1368.0 1140.0,1416 1040,1368.0" fill="#fdf4e1" stroke="#a16207" stroke-width="2"/><text x="1140.0" y="1373.0" font-size="15" fill="#334155" text-anchor="middle" font-weight="600">groups left?</text></g>
+<g data-node-id="m7" data-source-id="mcp.gate" data-kind="action"><title>stage gate (syntax + semantics)</title><rect x="990" y="1460" width="300" height="64" rx="18" fill="#e4f3ef" stroke="#0f766e" stroke-width="2"/><text x="1140.0" y="1497.0" font-size="15" fill="#334155" text-anchor="middle" font-weight="600">stage gate (syntax + semantics)</text></g>
+<g data-node-id="end" data-source-id="flow.end" data-kind="final"><title>done</title><circle cx="1140.0" cy="1584.0" r="14.0" fill="#64748b"/><circle cx="1140.0" cy="1584.0" r="8.0" fill="#fff" stroke="#64748b" stroke-width="3"/><text x="1140.0" y="1622" font-size="14" fill="#334155" text-anchor="middle" font-weight="400">done</text></g>
+
+<rect x="755" y="261" width="98" height="21" rx="4" fill="#fff" fill-opacity=".94"/><text x="804" y="277" font-size="13" fill="#2459a6" text-anchor="middle" font-weight="500">stage.enter</text>
+
+
+
+<rect x="755" y="701" width="218" height="21" rx="4" fill="#fff" fill-opacity=".94"/><text x="864" y="717" font-size="13" fill="#0f766e" text-anchor="middle" font-weight="500">prompt + task group + docs</text>
+<rect x="355.0" y="811.0" width="170" height="21" rx="4" fill="#fff" fill-opacity=".94"/><text x="440.0" y="827.0" font-size="13" fill="#2459a6" text-anchor="middle" font-weight="500">may split sub-agents</text>
+<rect x="755" y="921" width="154" height="21" rx="4" fill="#fff" fill-opacity=".94"/><text x="832" y="937" font-size="13" fill="#2459a6" text-anchor="middle" font-weight="500">artifacts + hashes</text>
+<rect x="1135.0" y="1031.0" width="146" height="21" rx="4" fill="#fff" fill-opacity=".94"/><text x="1208.0" y="1047.0" font-size="13" fill="#0f766e" text-anchor="middle" font-weight="500">syntax rules only</text>
+<rect x="1135" y="1172" width="42" height="21" rx="4" fill="#fff" fill-opacity=".94"/><text x="1156" y="1188" font-size="13" fill="#a16207" text-anchor="middle" font-weight="500">fail</text>
+<rect x="755" y="1226" width="154" height="21" rx="4" fill="#fff" fill-opacity=".94"/><text x="832" y="1242" font-size="13" fill="#a16207" text-anchor="middle" font-weight="500">typed error + hint</text>
+<rect x="1305" y="1074" width="42" height="21" rx="4" fill="#fff" fill-opacity=".94"/><text x="1326" y="1090" font-size="13" fill="#a16207" text-anchor="middle" font-weight="500">pass</text>
+<rect x="1375" y="884" width="98" height="21" rx="4" fill="#fff" fill-opacity=".94"/><text x="1424" y="900" font-size="13" fill="#a16207" text-anchor="middle" font-weight="500">more groups</text>
+<rect x="1135" y="1422" width="122" height="21" rx="4" fill="#fff" fill-opacity=".94"/><text x="1196" y="1438" font-size="13" fill="#a16207" text-anchor="middle" font-weight="500">no groups left</text>
+
+<text x="48" y="1670" font-size="13" fill="#64748b" text-anchor="start" font-weight="400">How does one stage&#x27;s subflow run, and where do Agents and AxeraQatMCP hand control back and forth?</text>
+<text x="1592" y="1670" font-size="12" fill="#94a3b8" text-anchor="end" font-weight="400">dgraph · semantic projection</text>
+</svg>

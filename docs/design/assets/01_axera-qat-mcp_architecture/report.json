@@ -1,0 +1,59 @@
+{
+  "ok": true,
+  "status": "ok",
+  "type": "opm",
+  "question": "How do humans, agents, and the AxeraQatMCP server carry a QAT onboarding run from request to gated stage advance?",
+  "checks": [
+    {
+      "name": "schema",
+      "ok": true
+    },
+    {
+      "name": "semantics",
+      "ok": true
+    },
+    {
+      "name": "svg-geometry-and-identity",
+      "ok": true
+    }
+  ],
+  "metrics": {
+    "textCount": 38,
+    "sourceIdentityCount": 20,
+    "nodeCount": 20
+  },
+  "provenance": {
+    "scope": "selection.nodes and selection.edges",
+    "declared": {
+      "fact": 0,
+      "view": 0,
+      "inferred": 0
+    },
+    "undeclaredNodes": 20,
+    "undeclaredEdges": 20
+  },
+  "issues": [],
+  "omissions": [],
+  "sourceIds": [
+    "agent-dispatch",
+    "agent-execute",
+    "agent-route",
+    "agent-scope",
+    "agent-submit",
+    "context-file",
+    "gate-report",
+    "human-approve",
+    "human-brief",
+    "mcp-context",
+    "mcp-gate",
+    "mcp-handoff",
+    "mcp-init",
+    "mcp-routing",
+    "mcp-rules",
+    "mcp-state",
+    "route-snapshot",
+    "rule-set",
+    "run-dir",
+    "stage-artifacts"
+  ]
+}

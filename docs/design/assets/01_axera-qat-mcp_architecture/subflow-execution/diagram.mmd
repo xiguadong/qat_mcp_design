@@ -1,0 +1,30 @@
+flowchart TD
+  n0["start"]
+  n1["enter stage (stage.enter)"]
+  n2["load stage, prompt, rules, KB"]
+  n3["run built-in steps (op / job)"]
+  n4["assemble task group + acceptance"]
+  n5["lookup KB for matching docs"]
+  n6["execute task group (1..N steps)"]
+  n7["submit artifacts + hashes"]
+  n8["validate against check rules"]
+  n9["pass?"]
+  n10["return typed error"]
+  n11["groups left?"]
+  n12["stage gate (syntax + semantics)"]
+  n13["done"]
+  n0 --> n1
+  n1 -->|stage.enter| n2
+  n2 --> n3
+  n3 --> n4
+  n4 --> n5
+  n5 -->|prompt + task group + docs| n6
+  n6 -->|may split sub-agents| n7
+  n7 -->|artifacts + hashes| n8
+  n8 -->|syntax rules only| n9
+  n9 -->|fail| n10
+  n10 -->|typed error + hint| n6
+  n9 -->|pass| n11
+  n11 -->|more groups| n3
+  n11 -->|no groups left| n12
+  n12 --> n13

@@ -1,0 +1,55 @@
+{
+  "ok": true,
+  "status": "ok",
+  "type": "interaction-overview",
+  "question": "How do Agent-side QAT execution in the target repo and MCP-side control, validation, and atomic commits collaborate?",
+  "checks": [
+    {
+      "name": "schema",
+      "ok": true
+    },
+    {
+      "name": "semantics",
+      "ok": true
+    },
+    {
+      "name": "svg-geometry-and-identity",
+      "ok": true
+    }
+  ],
+  "metrics": {
+    "textCount": 66,
+    "sourceIdentityCount": 16,
+    "nodeCount": 16
+  },
+  "provenance": {
+    "scope": "selection.nodes and selection.edges",
+    "declared": {
+      "fact": 0,
+      "view": 0,
+      "inferred": 0
+    },
+    "undeclaredNodes": 16,
+    "undeclaredEdges": 40
+  },
+  "issues": [],
+  "omissions": [],
+  "sourceIds": [
+    "seq.participant.p_agent",
+    "seq.participant.p_agent.end",
+    "seq.participant.p_api",
+    "seq.participant.p_api.end",
+    "seq.participant.p_engine",
+    "seq.participant.p_engine.end",
+    "seq.participant.p_env",
+    "seq.participant.p_env.end",
+    "seq.participant.p_gate",
+    "seq.participant.p_gate.end",
+    "seq.participant.p_kb",
+    "seq.participant.p_kb.end",
+    "seq.participant.p_reg",
+    "seq.participant.p_reg.end",
+    "seq.participant.p_store",
+    "seq.participant.p_store.end"
+  ]
+}
